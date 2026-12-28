@@ -1,0 +1,4 @@
+PySide6-Essentials==6.8.3
+Pillow==11.3.0
+shapely==2.1.2
+numpy==2.2.6

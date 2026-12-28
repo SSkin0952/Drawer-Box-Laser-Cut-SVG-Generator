@@ -1,0 +1,17 @@
+/*
+!/.gitignore
+!/main.py
+!/geometry.py
+!/contours.py
+!/design.py
+!/layout.py
+!/manufacture.py
+!/requirements.txt
+!/test_studio.py
+!/README.md
+!/README_CN.md
+!/examples/
+/examples/*
+!/examples/Starter.box
+!/language.py
+!/hardware.py
