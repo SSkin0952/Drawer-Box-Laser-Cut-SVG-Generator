@@ -551,8 +551,33 @@ class Studio(QWidget):
                 QMessageBox.warning(self,self.tr_ui('Export'),self.message(e))
 
 
+def smoke_test(app):
+    """Exercise the bundled editor and exporters without opening a visible window."""
+    from tempfile import TemporaryDirectory
+    from PIL import Image
+    with TemporaryDirectory() as folder:
+        win=Studio(QSettings(str(Path(folder)/'test.ini'),QSettings.IniFormat))
+        win.reset(load(HOME/'examples'/'Starter.box'))
+        for index in (1,0):
+            win.language.setCurrentIndex(index)
+            app.processEvents()
+            assert not win.grab().isNull()
+        image=Path(folder)/'input.png'
+        Image.new('RGB',(48,48),'black').save(image)
+        win.add(layer(file=image,scale=10))
+        out=export(win.cfg,folder,2,win.tr_ui.code)
+        assert len(list(out.glob('Part*/CUT_mm.dxf')))==8
+        assert (out/'Part4'/'ENGRAVE.png').is_file()
+        assert load(out/'design.box')==win.cfg
+        win.dirty=False
+        win.close()
+
+
 if __name__=='__main__':
     app=QApplication(sys.argv)
+    if sys.argv[1:]==['--self-test']:
+        smoke_test(app)
+        sys.exit(0)
     win=Studio()
     if len(sys.argv)>1:
         win.reset(load(sys.argv[1]))
